@@ -1,0 +1,7 @@
+# Временные файлы SQLite (рантайм-мусор)
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.pyc
