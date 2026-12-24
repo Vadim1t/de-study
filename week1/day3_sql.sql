@@ -18,7 +18,7 @@ FROM
 GROUP BY
     strftime('%Y-%m', order_date)
 ORDER BY
-    amount;
+    month;
 
 -- Задача 2 (несколько агрегатов сразу). Для каждого employee_id из orders посчитай:
 --           количество заказов, сумму, максимальную и минимальную сумму заказа.
@@ -77,7 +77,9 @@ ORDER BY
 --           Подсказка: в HAVING можно использовать любой агрегат, в том числе COUNT(*).
 SELECT
     d.dept_name,
-    COUNT(e.id) AS cnt_empl
+    COUNT(e.id) AS cnt_empl,
+    min(salary) AS min_salary,
+    max(salary) AS max_salary
 FROM
     departments AS d
     JOIN employees AS e ON e.dept_id = d.id
