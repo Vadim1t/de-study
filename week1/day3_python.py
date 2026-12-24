@@ -10,6 +10,16 @@
 
 amounts = [120, 450, 80, 300, 45, 490]
 
+minimum = 999999999999999
+maximum = 0
+
+for i in amounts:
+    if minimum > i:
+        minimum = i
+    if maximum < i:
+        maximum = i
+print("Минимальное число =", minimum)
+print("Максимальное число =", maximum)
 
 # Задача 2 (enumerate). Списки products и prices параллельные:
 #         products[0] соответствует prices[0] и так далее.
@@ -21,6 +31,14 @@ amounts = [120, 450, 80, 300, 45, 490]
 products = ["Хлеб", "Молоко", "Сыр", "Вода", "Икра"]
 prices = [50, 120, 450, 80, 1200]
 
+for i, product in enumerate(products, start=1):
+    print(f"{i} {product} - {prices[i-1]} руб.")
+
+cnt = 0
+for price in prices:
+    if price > 200:
+        cnt += 1
+print("Товары дороже 200 руб. = ", cnt)
 
 # Задача 3 (while). Циклом while посчитай сумму чисел от 1 до N включительно.
 #         Выведи результат. Легенда: это задача маленького Карла Гаусса —
@@ -28,9 +46,19 @@ prices = [50, 120, 450, 80, 1200]
 #         а он придумал трюк и решив за секунды.
 
 N = 100
-
+i = 1
+cnt = 0
+while i <= N:
+    cnt = cnt + i
+    i += 1
+print(cnt)
 
 # Задача 4* (звёздочка, вложенные циклы). Выведи таблицу умножения 5x5:
 #         каждая строка — один ряд, числа выровнены вправо
 #         (помогает формат f"{x*y:>4}").
 #         Первая строка должна выглядеть так:    1   2   3   4   5
+
+for i in range(1, 6):
+    for j in range(1, 6):
+        print(f"{i * j:4}", end="")
+    print()
